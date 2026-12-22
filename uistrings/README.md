@@ -1,7 +1,5 @@
 # uistrings
 
-[![tests](https://github.com/decentralizeallengineering/uistrings/actions/workflows/tests.yml/badge.svg)](https://github.com/decentralizeallengineering/uistrings/actions/workflows/tests.yml) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
-
 Pull every user-visible string out of static HTML and JS and flag copy problems: filler words, emoji, exclamation marks, long button labels, and broken text such as `undefined` or `{{ name }}`. One file, Python 3 standard library only, no browser.
 
 ## Example
@@ -21,7 +19,7 @@ Summary counts go to stderr, the TSV (`file`, `line`, `string`, `flag`) to stdou
 
 ## Install
 
-    curl -O https://raw.githubusercontent.com/decentralizeallengineering/uistrings/main/uistrings.py
+    curl -O https://raw.githubusercontent.com/decentralizeallengineering/agent-evals/main/uistrings/uistrings.py
 
 ## Use
 

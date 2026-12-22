@@ -157,7 +157,7 @@ spec schema is assembled from the registry.
 
 ## Related
 
-- [xlsxops](https://github.com/decentralizeallengineering/xlsxops): Excel operations for agents
-- [docxops](https://github.com/decentralizeallengineering/docxops): Word operations for agents
-- [pdfops](https://github.com/decentralizeallengineering/pdfops): PDF operations for agents
+- [xlsxops](https://github.com/decentralizeallengineering/officeops/tree/main/xlsxops): Excel operations for agents
+- [docxops](https://github.com/decentralizeallengineering/officeops/tree/main/docxops): Word operations for agents
+- [pdfops](https://github.com/decentralizeallengineering/officeops/tree/main/pdfops): PDF operations for agents
 - [all tools](https://github.com/decentralizeallengineering): the index of this account

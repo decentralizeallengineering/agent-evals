@@ -6,7 +6,7 @@ parent, make the check pass. taskmine mines and proves such tasks. It does not r
 agent, so any runner can use the output.
 
 ```
-pip install git+https://github.com/decentralizeallengineering/taskmine
+pip install "git+https://github.com/decentralizeallengineering/agent-evals#subdirectory=taskmine"
 ```
 
 ## 30-second tour
@@ -66,6 +66,6 @@ Licence: Apache-2.0.
 
 ## Related
 
-- [toolcensus](https://github.com/decentralizeallengineering/toolcensus): count the tool calls your agent really makes and check them against another tool set
+- [toolcensus](https://github.com/decentralizeallengineering/agent-evals/tree/main/toolcensus): count the tool calls your agent really makes and check them against another tool set
 - [donegate](https://github.com/decentralizeallengineering/donegate): Stop hook: no "done" without a test run after the last edit
 - [all tools](https://github.com/decentralizeallengineering): the index of this account

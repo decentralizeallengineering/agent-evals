@@ -6,7 +6,7 @@ argument names, value types, never the values), then checks that census against 
 schema of your tool set and tells you how many calls it would take as they are.
 
 ```
-pip install git+https://github.com/decentralizeallengineering/toolcensus
+pip install "git+https://github.com/decentralizeallengineering/agent-evals#subdirectory=toolcensus"
 ```
 
 ## 30-second tour
@@ -78,6 +78,6 @@ Licence: Apache-2.0.
 
 ## Related
 
-- [taskmine](https://github.com/decentralizeallengineering/taskmine): turn a repo's history into agent tasks with a proven red-green check
+- [taskmine](https://github.com/decentralizeallengineering/agent-evals/tree/main/taskmine): turn a repo's history into agent tasks with a proven red-green check
 - [codeindex](https://github.com/decentralizeallengineering/codeindex): local code index with an MCP server, a tool set to check against
 - [all tools](https://github.com/decentralizeallengineering): the index of this account

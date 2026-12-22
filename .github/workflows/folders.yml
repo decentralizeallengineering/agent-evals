@@ -1,0 +1,29 @@
+name: folders
+on: [push, pull_request]
+jobs:
+  test:
+    name: ${{ matrix.dir }} (${{ matrix.python }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {dir: officecheck, os: ubuntu-latest, python: "3.12", install: "python -m pip install -e .[test]", test: "python -m pytest -q && officecheck --version"}
+          - {dir: officecheck, os: windows-latest, python: "3.12", install: "python -m pip install -e .[test]", test: "python -m pytest -q && officecheck --version"}
+          - {dir: fakepii-docs, os: ubuntu-latest, python: "3.12", install: "python -m pip install -e .[test]", test: "python -m pytest -q && fakepii-docs generate out --seed 7 && fakepii-docs verify out/fakepii-7-docx.docx out/fakepii-7-docx.docx.truth.json"}
+          - {dir: fakepii-docs, os: windows-latest, python: "3.12", install: "python -m pip install -e .[test]", test: "python -m pytest -q && fakepii-docs generate out --seed 7 && fakepii-docs verify out/fakepii-7-docx.docx out/fakepii-7-docx.docx.truth.json"}
+          - {dir: taskmine, os: ubuntu-latest, python: "3.12", install: "python -m pip install -e .[test]", test: "python -m pytest -q"}
+          - {dir: toolcensus, os: ubuntu-latest, python: "3.12", install: "python -m pip install -e .[test]", test: "python -m pytest -q"}
+          - {dir: uistrings, os: ubuntu-latest, python: "3.10", install: "pip install pytest", test: "python -m pytest -q"}
+          - {dir: uistrings, os: ubuntu-latest, python: "3.12", install: "pip install pytest", test: "python -m pytest -q"}
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: ${{ matrix.install }}
+      - run: ${{ matrix.test }}

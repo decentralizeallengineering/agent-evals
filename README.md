@@ -1,12 +1,12 @@
-![agent-evals](docs/banner.webp)
+![agent-evals](docs/banner.gif)
 
 # agent-evals
 
-**Tests for what agents produce.** Every check is a program with a fixed answer. No model judges.
+Tests for files and tool calls that agents produce. Every check is a program with a fixed answer; no model judges.
 
-[![tests](https://img.shields.io/github/actions/workflow/status/decentralizeallengineering/agent-evals/folders.yml?label=tests&labelColor=000000)](https://github.com/decentralizeallengineering/agent-evals/actions) [![release](https://img.shields.io/github/v/release/decentralizeallengineering/agent-evals?color=f0dfae&labelColor=000000)](https://github.com/decentralizeallengineering/agent-evals/releases) [![python](https://img.shields.io/badge/python-3.12%2B-f0dfae?labelColor=000000)](https://github.com/decentralizeallengineering/agent-evals#readme) [![license](https://img.shields.io/badge/license-Apache--2.0-f0dfae?labelColor=000000)](LICENSE)
+The number in the picture: `officecheck` on a demo Word report: seven of eight checks pass, the page number in the footer is missing.
 
-![A Word report graded by eight checks: seven pass, the missing page number is found](docs/result.png)
+Python 3.12+. Apache-2.0.
 
 | Question | folder |
 |---|---|

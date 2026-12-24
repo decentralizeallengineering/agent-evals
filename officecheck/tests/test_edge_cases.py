@@ -17,7 +17,7 @@ def one(path, check):
     return grade(path, {"checks": [check]})["checks"][0]
 
 
-# ---- masked: every hiding place the brief names --------------------------------------------------
+# ---- masked: every hiding place -----------------------------------------------------------------
 
 @pytest.mark.parametrize("fixture, location", [
     ("secret_docx_header", "word/header"),

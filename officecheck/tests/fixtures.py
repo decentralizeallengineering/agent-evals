@@ -360,7 +360,7 @@ def make_pdf_bad(path: Path) -> Path:
     return path
 
 
-# ---- masking fixtures (one secret hidden in each place the brief names) -------------------------
+# ---- masking fixtures (one secret hidden in each place) -------------------------
 
 SECRET = "Jane Q. Public"
 

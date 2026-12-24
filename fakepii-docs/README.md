@@ -34,11 +34,7 @@ pip install -e ".[test]"        # or: pip install .
 ```
 
 Runtime dependencies are `openpyxl`, `python-docx`, `python-pptx`, `pypdf`,
-`pdfplumber`, `fpdf2`, `numpy` and `jsonschema`. All of them are on the
-allowed list. `docxcompose` and `pandas` are allowed too, but nothing here
-needs them, so they are not installed. Those libraries pull in their own
-dependencies (Pillow, lxml, pdfminer.six, pypdfium2, XlsxWriter). This code
-does not import any of those directly.
+`pdfplumber`, `fpdf2`, `numpy` and `jsonschema`.
 
 ## Command line
 

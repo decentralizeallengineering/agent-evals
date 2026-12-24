@@ -4,6 +4,7 @@ Pull every user-visible string out of static HTML and JS and flag copy problems:
 
 ## Example
 
+    $ mkdir site && printf '<h1>Dashboard</h1>\n<button>Save your changes now</button>\n<p>A seamless, robust way to sync!</p>\n' > site/index.html
     $ python3 -I uistrings.py ./site
     files_scanned=1 strings=3 flagged_strings=2
     count bang=1

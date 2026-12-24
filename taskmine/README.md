@@ -12,20 +12,20 @@ pip install "git+https://github.com/decentralizeallengineering/agent-evals#subdi
 ## 30-second tour
 
 ```
-$ taskmine mine ./my-repo --check "python -m pytest -q {files}" --want 3
-9f2c1ab04e	skip: parent run exit 0: green, not a fix
-3b7d0c9e11	task
-c4a8e2d760	skip: parent run exit 2: not a plain failure (collection error, timeout or missing tool)
-51e90fb3aa	task
-2 proven tasks written to tasks.tsv
+$ git clone https://github.com/mahmoud/boltons && pip install pytest
+$ taskmine mine ./boltons --rev 26.2.0 --check "python -m pytest -q {files}" --want 3
+1216b467c1	task
+73e22c90de	task
+1cdc0e9d36	task
+3 proven tasks written to tasks.tsv
 
-$ taskmine checkout tasks.tsv ./my-repo t1 /tmp/t1
-/tmp/t1 holds 8d41f07c22 plus tests of 3b7d0c9e11; check: python -m pytest -q {files}
+$ taskmine checkout tasks.tsv ./boltons t1 /tmp/t1
+/tmp/t1 holds 8bb31ba90e plus tests of 1216b467c1; check: python -m pytest -q {files}
 ```
 
 `/tmp/t1` now holds the parent commit's tree plus the fix commit's test files. The check
 fails there. An agent edits the source until it passes; you rerun the check outside the
-agent. The sample output above is the shape of a run, with your own commit ids.
+agent. A commit that does not qualify is listed as `skip` with the reason.
 
 ## How a commit becomes a task
 

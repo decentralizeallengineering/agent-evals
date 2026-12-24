@@ -10,7 +10,8 @@ model to judge the output.
 - Apache-2.0.
 
 ```bash
-pip install .            # or: pip install -e ".[test]" && pytest
+pip install .
+python3 -c "import docx; d = docx.Document(); d.add_heading('Introduction', 1); d.save('report.docx')"
 officecheck report.docx examples/report.spec.json            # table, exit 0 / 1
 officecheck report.docx examples/report.spec.json --json     # raw result
 officecheck --print-schema                                   # spec JSON Schema
@@ -19,8 +20,14 @@ officecheck --print-schema                                   # spec JSON Schema
 ```python
 from officecheck import grade
 result = grade("report.docx", {"checks": [{"type": "docx.has_toc"}]})
-# {"pass": True, "score": 1.0, "checks": [{"id": "1:docx.has_toc", "pass": True,
+# {"pass": False, "score": 0.0, "checks": [{"id": "1:docx.has_toc", "pass": False,
 #   "expected": {...}, "actual": {...}}]}
+```
+
+This report has a heading and nothing else, so the table ends with
+
+```
+FAIL  score=0.444  (4/8 checks passed)
 ```
 
 ## Contract

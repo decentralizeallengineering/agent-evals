@@ -12,7 +12,7 @@ pip install "git+https://github.com/decentralizeallengineering/agent-evals#subdi
 ## 30-second tour
 
 ```
-$ toolcensus census ~/.claude/projects --out census.json     # keeps no argument value
+$ toolcensus census examples/session.jsonl > census.json      # in a clone of this folder
 $ toolcensus check census.json examples/schema.json
 calls 5: ok 2, ignored 2, rejected 1  accepted 80.0%
 ignored        1  Bash(command, description)  no effect: description
@@ -20,7 +20,8 @@ ignored        1  Edit(file_path, new_string, old_string, replace_all)  no effec
 rejected       1  Grep(output_mode, pattern)  unknown tool
 ```
 
-The sample in `examples/` has five calls. Exit code is 1 when anything is rejected, so
+The sample in `examples/` has five calls. For your own, give `~/.claude/projects`: no
+argument value is kept. Exit code is 1 when anything is rejected, so
 it can gate a build.
 
 ## Census

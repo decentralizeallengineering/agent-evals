@@ -16,13 +16,14 @@ import io
 import os
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 import tarfile
 import tempfile
 import time
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 TEST_RE = r"(^|/)(tests?|spec|__tests__)/|(^|/)test_[^/]*$|_test\.[A-Za-z]+$|\.(test|spec)\.[A-Za-z]+$"
 FIELDS = ["id", "base_sha", "fix_sha", "test_files", "check", "source_lines", "subject"]
 
@@ -72,9 +73,9 @@ def _command(check, files):
 def run_at(repo, rev, overlay_rev, files, check, timeout=120):
     """Check out rev in a throwaway worktree, put the files from overlay_rev on top, run the check. Returns (rc, output_tail)."""
     tmp = tempfile.mkdtemp(prefix="taskmine-")
-    wt = os.path.join(tmp, "wt")
-    git(repo, "worktree", "add", "-q", "--detach", wt, rev)
+    wt = os.path.join(tmp, os.path.basename(tmp))  # git lists it by this name; one used twice could show the commit of another copy
     try:
+        git(repo, "worktree", "add", "-q", "--detach", wt, rev)
         if overlay_rev != rev:
             git(wt, "checkout", overlay_rev, "--", *files)
         try:
@@ -86,11 +87,7 @@ def run_at(repo, rev, overlay_rev, files, check, timeout=120):
             return 127, str(e)
     finally:
         subprocess.run(["git", "-C", repo, "worktree", "remove", "--force", wt], capture_output=True)
-        subprocess.run(["git", "-C", repo, "worktree", "prune"], capture_output=True)
-        try:
-            os.rmdir(tmp)
-        except OSError:
-            pass
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def prove(repo, base, fix, files, check, red_rc=(1,), timeout=120, repeat=1):

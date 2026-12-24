@@ -4,7 +4,7 @@ import sys
 
 import pytest
 
-from taskmine import MineError, candidates, checkout, main, mine, prove, read_tasks, write_tasks
+from taskmine import MineError, candidates, checkout, main, mine, prove, read_tasks, run_at, write_tasks
 
 CHECK = f"{sys.executable} {{files}}"  # each test file is a plain script: an assertion error exits 1
 ENV = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.com", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.com")
@@ -110,3 +110,18 @@ def test_cli_mine_prove_checkout(repo, tmp_path, capsys):
     assert main(["checkout", tf, str(repo), "t1", str(tmp_path / "w")]) == 0
     assert main(["checkout", tf, str(repo), "t9", str(tmp_path / "w2")]) == 2
     assert git(repo, "worktree", "list").count("\n") == 0  # throwaway worktrees are gone
+
+
+def test_another_working_copy_that_took_our_name_in_git_is_not_what_is_checked(repo, tmp_path):
+    """Whoever tidies git's list of worktrees a moment late removes the entry of a copy that is in use, and the next copy gets its name."""
+    late = "rm -r $(git rev-parse --absolute-git-dir) && git -C %s worktree add -q --detach %s main~4; git rev-parse HEAD" % (repo, tmp_path / "wt")
+    rc, out = run_at(str(repo), "main", "main", [], "sh -c '%s'" % late)
+    assert rc and git(repo, "rev-parse", "main~4").strip() not in out
+
+
+def test_a_worktree_of_yours_on_a_disk_that_is_away_is_not_forgotten(repo, tmp_path):
+    git(repo, "worktree", "add", "-q", "--detach", str(tmp_path / "mine"), "main")
+    (tmp_path / "mine").rename(tmp_path / "away")
+    assert run_at(str(repo), "main", "main", [], "true") == (0, "")
+    (tmp_path / "away").rename(tmp_path / "mine")
+    assert git(tmp_path / "mine", "status", "--porcelain").strip() == ""

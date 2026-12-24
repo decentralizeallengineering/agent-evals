@@ -5,6 +5,8 @@ at the parent and green at the fix becomes a task with a proven check: start fro
 parent, make the check pass. taskmine mines and proves such tasks. It does not run an
 agent, so any runner can use the output.
 
+Ubuntu and Debian refuse `pip install` outside a virtual environment. There, first run `sudo apt install git python3-venv && python3 -m venv .venv && . .venv/bin/activate`.
+
 ```
 pip install "git+https://github.com/decentralizeallengineering/agent-evals#subdirectory=taskmine"
 ```

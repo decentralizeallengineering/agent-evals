@@ -9,7 +9,10 @@ model to judge the output.
   `jsonschema`. (`fpdf2` and `pytest` for tests only.)
 - Apache-2.0.
 
+Ubuntu and Debian refuse `pip install` outside a virtual environment. There, first run `sudo apt install git python3-venv && python3 -m venv .venv && . .venv/bin/activate`.
+
 ```bash
+git clone https://github.com/decentralizeallengineering/agent-evals && cd agent-evals/officecheck
 pip install . "git+https://github.com/decentralizeallengineering/officeops#subdirectory=docxops"
 python3 - <<'END'                                            # a demo report, without page numbers
 import docx, docxops

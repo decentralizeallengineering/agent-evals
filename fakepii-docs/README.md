@@ -29,7 +29,10 @@ was dropped as a surname because Office templates use that word.)
 
 ## Install
 
+Ubuntu and Debian refuse `pip install` outside a virtual environment. There, first run `sudo apt install git python3-venv && python3 -m venv .venv && . .venv/bin/activate`.
+
 ```bash
+git clone https://github.com/decentralizeallengineering/agent-evals && cd agent-evals/fakepii-docs
 pip install -e ".[test]"        # or: pip install .
 ```
 

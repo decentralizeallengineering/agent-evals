@@ -18,6 +18,8 @@ Python 3.12+. Apache-2.0.
 
 Each folder installs by itself, for example:
 
+Ubuntu and Debian refuse `pip install` outside a virtual environment. There, first run `sudo apt install git python3-venv && python3 -m venv .venv && . .venv/bin/activate`.
+
 ```
 pip install "git+https://github.com/decentralizeallengineering/agent-evals#subdirectory=officecheck"
 ```

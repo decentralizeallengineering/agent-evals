@@ -5,6 +5,8 @@ toolcensus counts the tool calls in your Claude Code session records (tool names
 argument names, value types, never the values), then checks that census against a
 schema of your tool set and tells you how many calls it would take as they are.
 
+Ubuntu and Debian refuse `pip install` outside a virtual environment. There, first run `sudo apt install git python3-venv && python3 -m venv .venv && . .venv/bin/activate`.
+
 ```
 pip install "git+https://github.com/decentralizeallengineering/agent-evals#subdirectory=toolcensus"
 ```

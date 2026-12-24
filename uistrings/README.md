@@ -2,6 +2,10 @@
 
 Pull every user-visible string out of static HTML and JS and flag copy problems: filler words, emoji, exclamation marks, long button labels, and broken text such as `undefined` or `{{ name }}`. One file, Python 3 standard library only, no browser.
 
+## Install
+
+    curl -O https://raw.githubusercontent.com/decentralizeallengineering/agent-evals/main/uistrings/uistrings.py
+
 ## Example
 
     $ mkdir site && printf '<h1>Dashboard</h1>\n<button>Save your changes now</button>\n<p>A seamless, robust way to sync!</p>\n' > site/index.html
@@ -17,10 +21,6 @@ Pull every user-visible string out of static HTML and JS and flag copy problems:
     index.html	3	A seamless, robust way to sync!	banned,bang,bang_end
 
 Summary counts go to stderr, the TSV (`file`, `line`, `string`, `flag`) to stdout, so it feeds a report or a CI filter such as `awk -F'\t' '$4 != ""'`.
-
-## Install
-
-    curl -O https://raw.githubusercontent.com/decentralizeallengineering/agent-evals/main/uistrings/uistrings.py
 
 ## Use
 

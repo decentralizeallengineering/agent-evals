@@ -39,7 +39,7 @@ Runtime dependencies are `openpyxl`, `python-docx`, `python-pptx`, `pypdf`,
 ## Command line
 
 ```bash
-fakepii-docs generate OUT_DIR [--seed 42] [--formats docx,xlsx,...] [--people 3]
+fakepii-docs generate OUT_DIR [--seed 0] [--formats docx,xlsx,...] [--people 3]
 fakepii-docs verify   DOC TRUTH.json                 # scan back: is the truth exact and complete?
 fakepii-docs score    ORIGINAL MASKED TRUTH.json [--unmasked FILE] [--json]
 fakepii-docs schema                                  # print the truth JSON Schema
@@ -82,8 +82,9 @@ from fakepii_docs.oracle import oracle_mask
 manifest = generate_corpus("out", seed=42)                 # all formats
 doc, truth = generate_document("xlsx", "out", seed=7)
 assert verify_truth(doc, load_truth(truth)) == []
-report = score(doc, "masked.xlsx", truth, unmasked="restored.xlsx")
-report["passed"], report["leaks"], report["over_masking"], report["round_trip"]
+oracle_mask(doc, truth, "masked.xlsx")                     # put your own masker here
+report = score(doc, "masked.xlsx", truth, unmasked=doc)    # and your unmasked file here
+print(report["passed"], report["leaks"], report["over_masking"])      # True [] []
 ```
 
 ## Where the PII is hidden
@@ -249,7 +250,7 @@ The suite does the following:
 - exercises the CLI.
 
 CI runs it on Ubuntu and Windows with Python 3.12
-(`.github/workflows/tests.yml`).
+(`.github/workflows/folders.yml`).
 
 ## License
 

@@ -10,8 +10,16 @@ model to judge the output.
 - Apache-2.0.
 
 ```bash
-pip install .
-python3 -c "import docx; d = docx.Document(); d.add_heading('Introduction', 1); d.save('report.docx')"
+pip install . "git+https://github.com/decentralizeallengineering/officeops#subdirectory=docxops"
+python3 - <<'END'                                            # a demo report, without page numbers
+import docx, docxops
+d = docx.Document()
+for heading in ("Introduction", "Prices", "Next steps"):
+    d.add_heading(heading, 1)
+d.save("report.docx")
+docxops.add_table("report.docx", rows=[["Name", "Price"], ["Tea", "4"], ["Cake", "6"]])
+docxops.add_toc("report.docx")
+END
 officecheck report.docx examples/report.spec.json            # table, exit 0 / 1
 officecheck report.docx examples/report.spec.json --json     # raw result
 officecheck --print-schema                                   # spec JSON Schema
@@ -20,15 +28,11 @@ officecheck --print-schema                                   # spec JSON Schema
 ```python
 from officecheck import grade
 result = grade("report.docx", {"checks": [{"type": "docx.has_toc"}]})
-# {"pass": False, "score": 0.0, "checks": [{"id": "1:docx.has_toc", "pass": False,
+# {"pass": True, "score": 1.0, "checks": [{"id": "1:docx.has_toc", "pass": True,
 #   "expected": {...}, "actual": {...}}]}
 ```
 
-This report has a heading and nothing else, so the table ends with
-
-```
-FAIL  score=0.444  (4/8 checks passed)
-```
+The table names the missing page number and ends with `(7/8 checks passed)`.
 
 ## Contract
 

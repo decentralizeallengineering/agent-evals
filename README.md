@@ -4,7 +4,7 @@
 
 Tests for files and tool calls that agents produce. Every check is a program with a fixed answer; no model judges.
 
-The number in the picture: `officecheck` on a demo Word report: seven of eight checks pass, the page number in the footer is missing.
+The number in the picture: `officecheck` on the demo Word report from [its page](officecheck): seven of eight checks pass, the page number in the footer is missing.
 
 Python 3.12+. Apache-2.0.
 
